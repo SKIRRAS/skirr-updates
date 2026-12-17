@@ -14,8 +14,8 @@ VN=$(echo "$BADGE" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)
 OLD=$(sed -n 's/.*"versionCode":\([0-9]*\).*/\1/p' "$DIR/latest.json" 2>/dev/null || echo 0)
 [ "${OLD:-0}" -lt "$VC" ] || { echo "versionCode $VC er ikke høyere enn publisert $OLD"; exit 1; }
 BASE=$(basename "$APK"); TAG="$APP-$VN"; SHA=$(sha256sum "$APK" | cut -d' ' -f1)
-gh release create "$TAG" "$APK" --repo pererskirr/skirr-updates --title "$APP $VN" --notes "versionCode $VC · sha256 $SHA"
-URL="https://github.com/pererskirr/skirr-updates/releases/download/$TAG/$BASE"
+gh release create "$TAG" "$APK" --repo SKIRRAS/skirr-updates --title "$APP $VN" --notes "versionCode $VC · sha256 $SHA"
+URL="https://github.com/SKIRRAS/skirr-updates/releases/download/$TAG/$BASE"
 printf '{"versionCode":%s,"versionName":"%s","apk":"%s","sha256":"%s","urgent":%s,"published":"%s"}\n' "$VC" "$VN" "$URL" "$SHA" "$URGENT" "$(date -Iseconds)" > "$DIR/latest.json"
 git add "$DIR/latest.json"; git commit -qm "$APP $VN (versionCode $VC)$($URGENT && echo ' – straks')"; git push -q origin main
 echo "Publisert $APP $VN → $DIR/latest.json"; cat "$DIR/latest.json"
